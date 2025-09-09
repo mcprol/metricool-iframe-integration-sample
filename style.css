@@ -1,0 +1,99 @@
+/* Basic styles and reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- Header Section --- */
+.app-header {
+    background-color: #ffffff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 2px solid red; /* 2mm red border */
+    background-color: #e0e0e0; /* Light gray background */
+}
+
+.logo img {
+    height: 50px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-menu a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 15px;
+}
+
+/* --- Main Application Container --- */
+.app-container {
+    display: flex;
+    flex-grow: 1; /* Allows the container to fill the remaining space */
+    overflow: hidden; /* Prevents content overflow */
+    border-top: 2px solid red; /* Top border to separate from header */
+}
+
+/* --- Vertical Sidebar Menu --- */
+.sidebar {
+    width: 200px;
+    background-color: #e0e0e0;
+    color: #000;
+    padding: 20px 0;
+    flex-shrink: 0; /* Prevents the sidebar from shrinking */
+    border-right: 2px solid red; /* Right red border */
+}
+
+.sidebar nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar nav ul li a:hover {
+    background-color: #c0c0c0; /* A slightly darker gray on hover */
+}
+
+/* --- Style for the active/selected menu option --- */
+.sidebar nav ul li a.active {
+    background-color: #c0c0c0; /* Background color for the selected item */
+    color: #000;
+    font-weight: bold; /* Optional: Make the text bolder */
+}
+
+/* --- Main Content Area (IFrame Container) --- */
+.content-area {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto; /* Adds a scrollbar if content is too long */
+    border: 2px solid red; /* 2mm red border */
+    background-color: #e0e0e0; /* Light gray background */
+    margin: 0 0 0 0; /* Ensures the red border is the only one visible on all sides */
+}
+
+.content-area iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}

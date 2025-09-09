@@ -1,0 +1,31 @@
+Here is the explanation on how to start an HTTPS server with Python.
+
+The standard Python http.server module we've been using is very simple and doesn't have a built-in command for HTTPS. 
+However, you can easily achieve this with a small Python script that uses the built-in ssl module.
+
+The process has two steps: first, you generate a local security certificate, and second, you create a script to use it.
+
+Step 1: Generate an SSL/TLS Certificate
+You need a certificate and a key to encrypt the connection. For testing, you can create a self-signed certificate that will only work on your machine.
+
+Open your terminal and navigate to your project folder. Then, run the following command bash (unix/mac):
+
+> openssl req -x509 -newkey rsa:4096 -keyout iframe_key.pem -out iframe_cert.pem -days 365 -nodes
+
+
+Country Name (2 letter code) [AU]:ES
+State or Province Name (full name) [Some-State]:Madrid
+Locality Name (eg, city) []:Madrid
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:GymCool
+Organizational Unit Name (eg, section) []:
+Common Name (e.g. server FQDN or YOUR name) []:
+Email Address []:
+
+
+This command will:
+
+1. Generate a private key (key.pem) and a public certificate (cert.pem).
+2. Ask you a series of questions (country name, organization, etc.). You can fill in the details or just press Enter to leave them blank since this is for local use only.
+
+The certificate will be valid for one year (-days 365).
+At the end, you'll have two new files in your folder: cert.pem and key.pem.

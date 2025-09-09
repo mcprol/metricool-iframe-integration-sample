@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymCool - Iframe Example Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <img src="https://via.placeholder.com/150x50?text=FIT+LIFE+GYM" alt="Gym logo">
+        </div>
+        <div class="header-right">
+            <span id="current-date"></span>
+            <nav class="header-menu">
+                <a href="#" id="login-link">Login</a>
+                <a href="#">Help</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#" data-url="home.html">Home</a></li>
+                    <li><a href="#" data-url="schedules.html">Schedules</a></li>
+                    <li><a href="#" data-url="classes.html">Classes</a></li>
+                    <li><a href="#" data-url="trainers.html">Trainers</a></li>
+                    <li><a href="#" data-url="plans.html">Plans & Pricing</a></li>
+                    <li><a href="#" data-url="news.html">News & Events</a></li>
+                    <li><a href="#" data-url="profile.html">My Profile</a></li>
+                    
+                    
+                    <li><a href="#" data-url="https://app.metricool.com/autoin/NLEQEQMLKMPFWLTNDPQN">My Socials</a></li>
+
+                    <li><a href="#" data-url="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <iframe id="content-iframe" referrerpolicy="origin" src="home.html" frameborder="0"></iframe>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('current-date');
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            dateElement.textContent = today.toLocaleDateString('en-US', options);
+
+            const sidebarLinks = document.querySelectorAll('.sidebar nav ul li a');
+            const loginLink = document.getElementById('login-link');
+            const iframe = document.getElementById('content-iframe');
+            
+            // Highlight the first menu option by default
+            if (sidebarLinks.length > 0) {
+                sidebarLinks[0].classList.add('active');
+            }
+
+            // Add a click event listener to each sidebar link
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+
+                    // Remove the 'active' class from all links
+                    sidebarLinks.forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // Add the 'active' class to the clicked link
+                    event.target.classList.add('active');
+
+                    // Load the new URL into the iframe
+                    const newUrl = event.target.getAttribute('data-url');
+                    if (newUrl) {
+                        iframe.src = newUrl;
+                    }
+                });
+            });
+
+            // Listener for the Login link in the header
+            loginLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                // Clear the sidebar menu selection when going to the login page
+                sidebarLinks.forEach(item => {
+                    item.classList.remove('active');
+                });
+                iframe.src = 'login.html';
+            });
+        });
+    </script>
+
+</body>
+</html>
